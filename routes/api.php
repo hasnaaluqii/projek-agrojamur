@@ -1,8 +1,50 @@
 <?php
 
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+/*
+|--------------------------------------------------------------------------
+| REST API (GET) – Agro Jamur Pabuaran
+|--------------------------------------------------------------------------
+|
+| Prefix /api otomatis.
+|
+| Aplikasi memakai login SESSION (bukan token),
+| sehingga API memakai middleware:
+|
+| ['web', 'auth', 'role:...']
+|
+| Semua request API dibalas JSON.
+|
+| Tamu        → 401
+| Role salah  → 403
+| ID tidak ada → 404
+|
+| Format respons:
+| { success, message, data, meta }
+*/
+
+Route::name('api.')->group(function () {
+
+    // === Anggota 1: Karyawan – role owner ===
+
+    // (diisi Anggota 1 – Dita, commit fitur API Karyawan)
+
+    // === Anggota 2: Produksi – role farm, owner ===
+
+    // (diisi Anggota 2 – Nopal)
+
+    // === Anggota 3: Pengecekan Kumbung – role farm, owner ===
+
+    // (diisi Anggota 3 – Hasna)
+
+    // === Anggota 4: Pesanan – role office, owner ===
+
+    // (diisi Anggota 4 – Anne)
+
+    // === Anggota 5: Transaksi Kas
+    // role office (hanya Keluar), owner ===
+
+    // (diisi Anggota 5 – Wildan)
+
+});
