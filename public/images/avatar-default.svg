@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 96 96"
+     role="img"
+     aria-label="Foto profil default">
+
+    <rect
+        width="96"
+        height="96"
+        rx="48"
+        fill="#E6F4EC"/>
+
+    <circle
+        cx="48"
+        cy="38"
+        r="16"
+        fill="#225333"/>
+
+    <path
+        d="M18 82c4-16 16-24 30-24s26 8 30 24"
+        fill="#225333"/>
+
+</svg>
