@@ -1,44 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg"
-     viewBox="0 0 120 120"
-     role="img"
-     aria-label="Logo Oyster – Agro Jamur Pabuaran">
-
-    <circle cx="60" cy="60" r="60" fill="#164A28"/>
-
-    <circle cx="60" cy="60" r="52"
-            fill="none"
-            stroke="#3DD68C"
-            stroke-width="2"
-            opacity=".5"/>
-
-    <!-- Tudung jamur tiram berlapis -->
-
-    <path
-        d="M28 60c2-17 17-29 34-29s30 10 32 24c-9-6-21-7-31-4-12 3-23 6-35 9z"
-        fill="#E6F4EC"/>
-
-    <path
-        d="M34 66c5-11 18-18 32-18 10 0 18 4 22 10-8-3-17-3-26 0-9 3-18 6-28 8z"
-        fill="#FFFFFF"/>
-
-    <!-- Batang jamur -->
-
-    <path
-        d="M55 64c3 6 4 13 3 20h9c-2-8-3-14-1-22z"
-        fill="#CFEBDB"/>
-
-    <text
-        x="60"
-        y="100"
-        text-anchor="middle"
-        font-family="Plus Jakarta Sans, Arial, sans-serif"
-        font-size="13"
-        font-weight="800"
-        letter-spacing="2"
-        fill="#FFFFFF">
-
-        OYSTER
-
-    </text>
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Logo Oyster – Agro Jamur Pabuaran">
+  <circle cx="60" cy="60" r="60" fill="#164A28"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#3DD68C" stroke-width="2" opacity=".5"/>
+  <!-- tudung jamur tiram berlapis -->
+  <path d="M28 60c2-17 17-29 34-29s30 10 32 24c-9-6-21-7-31-4-12 3-23 6-35 9z" fill="#E6F4EC"/>
+  <path d="M34 66c5-11 18-18 32-18 10 0 18 4 22 10-8-3-17-3-26 0-9 3-18 6-28 8z" fill="#FFFFFF"/>
+  <!-- batang -->
+  <path d="M55 64c3 6 4 13 3 20h9c-2-8-3-14-1-22z" fill="#CFEBDB"/>
+  <text x="60" y="100" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif"
+        font-size="13" font-weight="800" letter-spacing="2" fill="#FFFFFF">OYSTER</text>
 </svg>
