@@ -26,9 +26,15 @@ Route::middleware(['auth', 'role:office,owner'])
         // === Anggota 4: Pesanan WA (CRUD Pesanan
         // + kas masuk otomatis lewat KasService) ===
 
-        Route::view('/pesanan', 'sementara', [
-            'judul' => 'Pesanan & Retur'
-        ])->name('pesanan');
+        // /pesanan = layar "Pesanan & Retur" tab Pesanan WA (nama office.pesanan dipakai menu navigasi).
+        // Route statis (riwayat, create) ditulis sebelum resource agar tidak tertangkap {pesanan}.
+        Route::get('/pesanan', [\App\Http\Controllers\Office\PesananController::class, 'create'])->name('pesanan');
+        Route::get('/pesanan/create', [\App\Http\Controllers\Office\PesananController::class, 'create'])->name('pesanan.create');
+        Route::get('/pesanan/riwayat', [\App\Http\Controllers\Office\PesananController::class, 'index'])->name('pesanan.index');
+        Route::patch('/pesanan/{pesanan}/lunas', [\App\Http\Controllers\Office\PesananController::class, 'lunas'])->name('pesanan.lunas');
+        Route::resource('pesanan', \App\Http\Controllers\Office\PesananController::class)
+            ->except(['index', 'create'])
+            ->parameters(['pesanan' => 'pesanan']);
 
         // === Anggota 2: Retur Baglog
         // (Ganti Baglog Rusak) & Retur Jamur ===
