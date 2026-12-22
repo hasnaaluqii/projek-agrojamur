@@ -29,11 +29,11 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->name('logout');
 
 // === Anggota 3: Profil & Akun ===
-Route::view('/profil', 'sementara', [
-    'judul' => 'Profil & Akun'
-])
-    ->middleware('auth')
-    ->name('profil.edit');
+Route::middleware(['auth', 'role:owner,farm,office'])->group(function () {
+    Route::get('/profil', [\App\Http\Controllers\ProfileController::class, 'edit'])->name('profil.edit');
+    Route::put('/profil', [\App\Http\Controllers\ProfileController::class, 'update'])->name('profil.update');
+    Route::post('/profil/foto', [\App\Http\Controllers\ProfileController::class, 'updateFoto'])->name('profil.foto');
+});
 
 // === Route per modul ===
 require __DIR__.'/farm.php';
