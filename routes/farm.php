@@ -34,6 +34,18 @@ Route::middleware(['auth', 'role:farm,owner'])
             ->except(['create', 'show'])
             ->parameters(['pengecekan' => 'pengecekan']);
 
+        Route::prefix('kukusan')->name('kukusan.')
+            ->controller(\App\Http\Controllers\Farm\SesiKukusanController::class)
+            ->group(function () {
+                Route::get('/', 'index')->name('index');
+                Route::get('/status', 'status')->name('status');
+                Route::post('/mulai', 'mulai')->name('mulai');
+                Route::post('/{sesi}/jeda', 'jeda')->name('jeda');
+                Route::post('/{sesi}/lanjut', 'lanjut')->name('lanjut');
+                Route::post('/{sesi}/reset', 'reset')->name('reset');
+                Route::post('/{sesi}/selesai', 'selesai')->name('selesai');
+            });
+
         Route::view('/perawatan', 'sementara', [
             'judul' => 'Perawatan'
         ])->name('perawatan');
