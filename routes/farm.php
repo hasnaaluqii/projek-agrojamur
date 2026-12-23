@@ -26,9 +26,13 @@ Route::middleware(['auth', 'role:farm,owner'])
         // === Anggota 3: Pengecekan Kumbung, Timer Kukusan,
         // Checklist Perawatan ===
 
-        Route::view('/suhu', 'sementara', [
-            'judul' => 'Suhu & Siram'
-        ])->name('suhu');
+        Route::get('/suhu', [\App\Http\Controllers\Farm\PengecekanKumbungController::class, 'create'])->name('suhu');
+
+        Route::get('/pengecekan/create', [\App\Http\Controllers\Farm\PengecekanKumbungController::class, 'create'])->name('pengecekan.create');
+        Route::patch('/pengecekan/{pengecekan}/siram', [\App\Http\Controllers\Farm\PengecekanKumbungController::class, 'siram'])->name('pengecekan.siram');
+        Route::resource('pengecekan', \App\Http\Controllers\Farm\PengecekanKumbungController::class)
+            ->except(['create', 'show'])
+            ->parameters(['pengecekan' => 'pengecekan']);
 
         Route::view('/perawatan', 'sementara', [
             'judul' => 'Perawatan'
