@@ -36,7 +36,10 @@ Route::name('api.')->group(function () {
 
     // === Anggota 3: Pengecekan Kumbung – role farm, owner ===
 
-    // (diisi Anggota 3 – Hasna)
+    Route::middleware(['web', 'auth', 'role:farm,owner'])->group(function () {
+        Route::get('/pengecekan', [\App\Http\Controllers\Api\PengecekanApiController::class, 'index'])->name('pengecekan.index');
+        Route::get('/pengecekan/{id}', [\App\Http\Controllers\Api\PengecekanApiController::class, 'show'])->name('pengecekan.show');
+    });
 
     // === Anggota 4: Pesanan – role office, owner ===
 
