@@ -46,8 +46,7 @@ Route::middleware(['auth', 'role:farm,owner'])
                 Route::post('/{sesi}/selesai', 'selesai')->name('selesai');
             });
 
-        Route::view('/perawatan', 'sementara', [
-            'judul' => 'Perawatan'
-        ])->name('perawatan');
+        Route::get('/perawatan', [\App\Http\Controllers\Farm\ChecklistPerawatanController::class, 'index'])->name('perawatan');
+        Route::post('/perawatan', [\App\Http\Controllers\Farm\ChecklistPerawatanController::class, 'store'])->name('perawatan.store');
 
     });
