@@ -32,7 +32,7 @@ Route::middleware(['auth', 'role:owner'])
         // === Anggota 4: Pantau Office,
         // Laporan PDF & Versi Cetak ===
 
-        Route::view('/pantau-kantor', 'sementara', ['judul' => 'Pantau Office'])->name('kantor');
+        Route::get('/pantau-kantor', [\App\Http\Controllers\Owner\PantauKantorController::class, 'index'])->name('kantor');
         Route::get('/laporan', [\App\Http\Controllers\Owner\LaporanController::class, 'index'])->name('laporan.index');
         Route::get('/laporan/pdf', [\App\Http\Controllers\Owner\LaporanController::class, 'pdf'])->name('laporan.pdf');
         Route::get('/laporan/cetak', [\App\Http\Controllers\Owner\LaporanController::class, 'cetak'])->name('laporan.cetak');
