@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers\Owner;
 
+use App\Http\Requests\StoreKaryawanRequest;
+use App\Http\Requests\UpdateKaryawanRequest;
+use Illuminate\Http\RedirectResponse;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -62,4 +65,54 @@ class KaryawanController extends Controller
             'totalNonaktif'
         ));
     }
+    /**
+ * Form tambah karyawan.
+ */
+public function create(): View
+{
+    return view('owner.karyawan.create');
+}
+
+/**
+ * Simpan karyawan baru.
+ */
+public function store(StoreKaryawanRequest $request): RedirectResponse
+{
+    $data = $request->validated();
+
+    $data['didaftarkan_oleh'] = auth()->id();
+    $data['status_aktif'] = true;
+
+    User::create($data);
+
+    return redirect()
+        ->route('owner.karyawan.index')
+        ->with('success', 'Karyawan berhasil ditambahkan.');
+}
+
+/**
+ * Form edit karyawan.
+ */
+public function edit(User $karyawan): View
+{
+    abort_if($karyawan->divisi === 'owner', 403);
+
+    return view('owner.karyawan.edit', compact('karyawan'));
+}
+
+/**
+ * Simpan perubahan karyawan.
+ */
+public function update(
+    UpdateKaryawanRequest $request,
+    User $karyawan
+): RedirectResponse {
+    abort_if($karyawan->divisi === 'owner', 403);
+
+    $karyawan->update($request->validated());
+
+    return redirect()
+        ->route('owner.karyawan.index')
+        ->with('success', 'Data karyawan berhasil diperbarui.');
+}
 }
