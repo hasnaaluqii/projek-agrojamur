@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\KaryawanApiController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -26,6 +27,20 @@ use Illuminate\Support\Facades\Route;
 
 Route::name('api.')->group(function () {
 
+// API Karyawan: hanya Owner.
+Route::middleware(['web', 'auth', 'role:owner'])
+    ->prefix('karyawan')
+    ->name('karyawan.')
+    ->group(function () {
+
+        Route::get('/', [KaryawanApiController::class, 'index'])
+            ->name('index');
+
+        Route::get('/{karyawan}', [KaryawanApiController::class, 'show'])
+            ->whereNumber('karyawan')
+            ->name('show');
+    });
+    
     // === Anggota 1: Karyawan – role owner ===
 
     // (diisi Anggota 1 – Dita, commit fitur API Karyawan)
