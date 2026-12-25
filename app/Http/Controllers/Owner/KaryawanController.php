@@ -9,6 +9,8 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Hash;
 
 class KaryawanController extends Controller
 {
@@ -115,4 +117,55 @@ public function update(
         ->route('owner.karyawan.index')
         ->with('success', 'Data karyawan berhasil diperbarui.');
 }
+
+/**
+ * Mengaktifkan atau menonaktifkan akun karyawan.
+ */
+public function toggleStatus(User $karyawan): RedirectResponse
+{
+    // Owner tidak boleh diubah melalui fitur karyawan.
+    abort_unless(
+        in_array($karyawan->divisi, ['farm', 'office'], true),
+        403
+    );
+
+    $karyawan->update([
+        'status_aktif' => ! $karyawan->status_aktif,
+    ]);
+
+    $pesan = $karyawan->status_aktif
+        ? 'Akun karyawan berhasil diaktifkan.'
+        : 'Akun karyawan berhasil dinonaktifkan.';
+
+    return redirect()
+        ->route('owner.karyawan.index')
+        ->with('success', $pesan);
+}
+
+/**
+ * Reset password karyawan.
+ */
+public function resetPassword(User $karyawan): RedirectResponse
+{
+    // Owner tidak boleh direset melalui fitur karyawan.
+    abort_unless(
+        in_array($karyawan->divisi, ['farm', 'office'], true),
+        403
+    );
+
+    // Password sementara dibuat secara acak.
+    $passwordBaru = Str::random(12);
+
+    $karyawan->update([
+        'password' => Hash::make($passwordBaru),
+    ]);
+
+    // Password hanya ditampilkan satu kali.
+    return redirect()
+        ->route('owner.karyawan.index')
+        ->with('success', 'Password berhasil direset.')
+        ->with('password_baru', $passwordBaru)
+        ->with('nama_karyawan', $karyawan->nama_lengkap);
+}
+
 }

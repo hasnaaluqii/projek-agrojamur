@@ -54,5 +54,17 @@ Route::middleware(['auth', 'role:owner'])
 
         Route::put('/karyawan/{karyawan}', [KaryawanController::class, 'update'])
         ->name('karyawan.update');
-        
+
+        // Mengaktifkan atau menonaktifkan akun karyawan.
+        Route::patch(
+            '/karyawan/{karyawan}/status',
+            [KaryawanController::class, 'toggleStatus']
+        )->name('karyawan.status');
+
+        // Reset password karyawan.
+        Route::post(
+            '/karyawan/{karyawan}/reset-password',
+            [KaryawanController::class, 'resetPassword']
+        )->name('karyawan.reset-password');
+
     });

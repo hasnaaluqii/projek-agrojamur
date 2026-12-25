@@ -4,6 +4,29 @@
 
 @section('content')
 
+    {{-- Password sementara setelah reset --}}
+    @if (session('password_baru'))
+        <x-alert-card
+            variant="warning"
+            title="Password Sementara Karyawan"
+        >
+            <p>
+                Password baru untuk
+                <strong>{{ session('nama_karyawan') }}</strong>:
+            </p>
+
+            <p class="mono">
+                <strong>{{ session('password_baru') }}</strong>
+            </p>
+
+            <p>
+                Salin password ini sekarang dan berikan
+                langsung kepada karyawan yang bersangkutan.
+                Jangan membagikannya ke grup WhatsApp.
+            </p>
+        </x-alert-card>
+    @endif
+
     {{-- Header halaman --}}
     <x-app-header
         title="Kelola Karyawan"
@@ -68,7 +91,7 @@
             class="stack"
         >
 
-            {{-- Pencarian nama atau username --}}
+            {{-- Pencarian --}}
             <div class="form-group">
 
                 <label
@@ -89,15 +112,12 @@
 
             </div>
 
-            {{-- Filter divisi dan status --}}
+            {{-- Filter --}}
             <div class="grid-2">
 
                 <div class="form-group">
 
-                    <label
-                        class="form-label"
-                        for="divisi"
-                    >
+                    <label class="form-label" for="divisi">
                         Divisi
                     </label>
 
@@ -106,7 +126,6 @@
                         id="divisi"
                         class="form-control"
                     >
-
                         <option value="">
                             Semua Divisi
                         </option>
@@ -124,17 +143,13 @@
                         >
                             Office
                         </option>
-
                     </select>
 
                 </div>
 
                 <div class="form-group">
 
-                    <label
-                        class="form-label"
-                        for="status"
-                    >
+                    <label class="form-label" for="status">
                         Status
                     </label>
 
@@ -143,7 +158,6 @@
                         id="status"
                         class="form-control"
                     >
-
                         <option value="">
                             Semua Status
                         </option>
@@ -161,19 +175,16 @@
                         >
                             Nonaktif
                         </option>
-
                     </select>
 
                 </div>
 
             </div>
 
-            {{-- Tombol filter --}}
             <x-pill-button type="submit">
                 Terapkan Filter
             </x-pill-button>
 
-            {{-- Tombol reset filter --}}
             <x-pill-button
                 variant="ghost"
                 :href="route('owner.karyawan.index')"
@@ -193,7 +204,6 @@
 
         @if ($karyawan->isEmpty())
 
-            {{-- Jika belum ada data --}}
             <x-empty-state
                 title="Belum ada karyawan"
                 :image="null"
@@ -225,7 +235,7 @@
 
                             <tr>
 
-                                {{-- Nama lengkap --}}
+                                {{-- Nama --}}
                                 <td>
                                     {{ $user->nama_lengkap }}
                                 </td>
@@ -245,7 +255,7 @@
                                     {{ $user->jabatan }}
                                 </td>
 
-                                {{-- Status akun --}}
+                                {{-- Status --}}
                                 <td>
 
                                     @if ($user->status_aktif)
@@ -264,15 +274,61 @@
 
                                 </td>
 
-                                {{-- Tombol edit --}}
+                                {{-- AKSI KARYAWAN --}}
                                 <td>
 
-                                    <a
-                                        href="{{ route('owner.karyawan.edit', $user) }}"
-                                        class="btn btn--outline btn--sm"
-                                    >
-                                        Edit
-                                    </a>
+                                    <div class="stack">
+
+                                        {{-- Edit --}}
+                                        <a
+                                            href="{{ route('owner.karyawan.edit', $user) }}"
+                                            class="btn btn--outline btn--sm"
+                                        >
+                                            Edit
+                                        </a>
+
+                                        {{-- Aktifkan / Nonaktifkan --}}
+                                        <form
+                                            method="POST"
+                                            action="{{ route('owner.karyawan.status', $user) }}"
+                                            data-confirm="Yakin ingin mengubah status akun karyawan ini?"
+                                            data-confirm-title="Ubah Status Akun?"
+                                            data-confirm-button="Ya, ubah status"
+                                            data-confirm-variant="danger"
+                                        >
+                                            @csrf
+                                            @method('PATCH')
+
+                                            <button
+                                                type="submit"
+                                                class="btn btn--sm {{ $user->status_aktif ? 'btn--danger-soft' : 'btn--outline' }}"
+                                            >
+                                                {{ $user->status_aktif ? 'Nonaktifkan' : 'Aktifkan' }}
+                                            </button>
+
+                                        </form>
+
+                                        {{-- Reset Password --}}
+                                        <form
+                                            method="POST"
+                                            action="{{ route('owner.karyawan.reset-password', $user) }}"
+                                            data-confirm="Password lama akan diganti dengan password sementara."
+                                            data-confirm-title="Reset Password?"
+                                            data-confirm-button="Ya, reset password"
+                                            data-confirm-variant="danger"
+                                        >
+                                            @csrf
+
+                                            <button
+                                                type="submit"
+                                                class="btn btn--outline btn--sm"
+                                            >
+                                                Reset Password
+                                            </button>
+
+                                        </form>
+
+                                    </div>
 
                                 </td>
 
@@ -288,9 +344,7 @@
 
             {{-- Pagination --}}
             <div class="mt-2">
-
                 {{ $karyawan->links('pagination.agro') }}
-
             </div>
 
         @endif
