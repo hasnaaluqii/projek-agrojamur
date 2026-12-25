@@ -19,9 +19,16 @@ Route::middleware(['auth', 'role:farm,owner'])
 
         // === Anggota 2: Produksi Harian (Baglog & Panen) ===
 
-        Route::view('/panen', 'sementara', [
-            'judul' => 'Baglog & Panen'
-        ])->name('panen');
+        // (nama class ditulis lengkap agar blok ini tidak bentrok dengan baris `use` anggota lain)
+
+        // Layar "Baglog & Panen" = form tambah produksi (menu navigasi memakai nama farm.panen)
+        Route::get('/panen', [\App\Http\Controllers\Farm\ProduksiController::class, 'create'])->name('panen');
+
+        // CRUD Produksi Harian (stok bahan dipotong/dikembalikan lewat StokService)
+        Route::get('/produksi/create', [\App\Http\Controllers\Farm\ProduksiController::class, 'create'])->name('produksi.create');
+        Route::resource('produksi', \App\Http\Controllers\Farm\ProduksiController::class)
+            ->except(['create', 'show'])
+            ->parameters(['produksi' => 'produksi']);
 
         // === Anggota 3: Pengecekan Kumbung, Timer Kukusan,
         // Checklist Perawatan ===
