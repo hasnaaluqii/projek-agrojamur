@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Owner\KaryawanController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -38,8 +39,8 @@ Route::middleware(['auth', 'role:owner'])
 
         // === Anggota 1: Kelola Karyawan ===
 
-        Route::view('/karyawan', 'sementara', [
-            'judul' => 'Kelola Karyawan'
-        ])->name('karyawan.index');
+        Route::get('/karyawan',
+         [KaryawanController::class, 'index']
+        )->name('karyawan.index');
 
     });
