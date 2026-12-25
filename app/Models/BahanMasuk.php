@@ -15,7 +15,17 @@ class BahanMasuk extends Model
         'id_pengguna',
         'tanggal_masuk',
         'jumlah',
+        'foto_nota',
     ];
+
+     /** Folder foto nota di disk "public" (storage/app/public/nota). */
+    public const FOLDER_NOTA = 'nota';
+
+    /** URL publik foto nota, atau null jika tidak ada. */
+    public function urlNota(): ?string
+    {
+        return $this->foto_nota ? asset('storage/'.$this->foto_nota) : null;
+    }
 
     protected function casts(): array
     {
