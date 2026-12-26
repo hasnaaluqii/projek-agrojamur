@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="{{ asset('css/modules/kas-stok.css') }}?v={{ filemtime(public_path('css/modules/kas-stok.css')) }}">
 @endpush
 @section('content')
-    <x-app-header :title="'Atur '.$bahan->nama_bahan" subtitle="Batas minimum dan takaran per baglog" badge="Owner" />
+    <x-app-header :title="'Atur '.$bahan->nama_bahan" subtitle="Batas minimum dan takaran per baglog" />
 
     <form method="POST" action="{{ route('office.bahan.update', $bahan) }}" class="stack">
         @csrf

@@ -11,8 +11,7 @@
 
 @section('content')
     <x-app-header title="Ubah Bahan Masuk"
-                  :subtitle="tanggal_id($masuk->tanggal_masuk).', dicatat '. ($masuk->pengguna?->namaDepan() ?? '-')"
-                  badge="Bagian Kantor" />
+                  :subtitle="tanggal_id($masuk->tanggal_masuk).', dicatat '. ($masuk->pengguna?->namaDepan() ?? '-')" />
 
     <form method="POST" action="{{ route('office.stok.masuk.update', $masuk) }}" class="stack" enctype="multipart/form-data">
         @csrf

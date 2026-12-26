@@ -13,7 +13,7 @@
 @php $adaFilter = (bool) array_filter($filter, fn ($v) => trim((string) $v) !== ''); @endphp
 
 @section('content')
-    <x-app-header title="Riwayat Stok" subtitle="Bahan masuk dan pemakaian produksi" badge="Bagian Kantor" />
+    <x-app-header title="Riwayat Stok" subtitle="Bahan masuk dan pemakaian produksi" />
 
     <a href="{{ route('office.stok') }}" class="link-back">
         <i data-lucide="arrow-left"></i> Stok Gudang

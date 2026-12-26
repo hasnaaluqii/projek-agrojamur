@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="{{ asset('css/modules/kas-stok.css') }}?v={{ filemtime(public_path('css/modules/kas-stok.css')) }}">
 @endpush
 @section('content')
-    <x-app-header title="Catat Uang Keluar" :subtitle="tanggal_id(today())" badge="Kas Operasional" />
+    <x-app-header title="Catat Uang Keluar" :subtitle="tanggal_id(today())" />
 
     <div class="layout-split">
         <form method="POST" action="{{ route('office.kas.store') }}" class="card form-stack">
