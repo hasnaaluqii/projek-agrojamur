@@ -20,9 +20,10 @@ Route::middleware(['auth', 'role:owner'])
 
         // === Anggota 5: Dashboard Untung ===
 
-        Route::view('/', 'sementara', [
-            'judul' => 'Dashboard Untung'
-        ])->name('dashboard');
+            Route::get('/', [
+                \App\Http\Controllers\Owner\DashboardController::class, 'index'
+                ])->name('dashboard');
+ 
 
         // === Anggota 2: Pantau Farm ===
 
