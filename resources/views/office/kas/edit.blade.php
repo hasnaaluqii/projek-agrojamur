@@ -12,8 +12,7 @@
 
 @section('content')
     <x-app-header title="Ubah Transaksi"
-                  :subtitle="tanggal_id($kas->waktu_transaksi).', dicatat '. ($kas->pengguna?->namaDepan() ?? '-')"
-                  badge="Kas Operasional" />
+                  :subtitle="tanggal_id($kas->waktu_transaksi).', dicatat '. ($kas->pengguna?->namaDepan() ?? '-')" />
 
     <form method="POST" action="{{ route('office.kas.update', $kas) }}" class="stack">
         @csrf

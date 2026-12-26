@@ -14,7 +14,7 @@
 @php $adaFilter = (bool) array_filter($filter, fn ($v) => trim((string) $v) !== ''); @endphp
 
 @section('content')
-    <x-app-header title="Riwayat Kas" :subtitle="$owner ? 'Uang masuk dan uang keluar' : 'Uang keluar operasional'" badge="Kas Operasional" />
+    <x-app-header title="Riwayat Kas" :subtitle="$owner ? 'Uang masuk dan uang keluar' : 'Uang keluar operasional'" />
 
     <div class="row-wrap">
         <a href="{{ route('office.kas') }}" class="link-back">

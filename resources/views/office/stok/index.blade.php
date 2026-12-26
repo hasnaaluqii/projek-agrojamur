@@ -12,7 +12,7 @@
 @endpush
  
 @section('content')
-    <x-app-header title="Stok Gudang Bahan" :subtitle="tanggal_id(today())" badge="Bagian Kantor" />
+    <x-app-header title="Stok Gudang Bahan" :subtitle="tanggal_id(today())" />
  
     @foreach ($menipis as $b)
         <x-alert-card variant="warning" :title="'Stok '.$b->nama_bahan.' menipis'">
