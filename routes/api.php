@@ -68,6 +68,9 @@ Route::middleware(['web', 'auth', 'role:owner'])
     // === Anggota 5: Transaksi Kas
     // role office (hanya Keluar), owner ===
 
-    // (diisi Anggota 5 – Wildan)
-
+        Route::middleware(['web', 'auth', 'role:office,owner'])->group(function () {
+        Route::get('/transaksi-kas', [\App\Http\Controllers\Api\TransaksiKasApiController::class, 'index'])->name('transaksi-kas.index');
+        Route::get('/transaksi-kas/{id}', [\App\Http\Controllers\Api\TransaksiKasApiController::class, 'show'])->name('transaksi-kas.show');
+    });
+    
 });
