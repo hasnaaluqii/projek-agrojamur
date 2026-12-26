@@ -1,0 +1,45 @@
+/* =====================================================================
+   Modul Anggota 5: Dashboard Untung (Owner).
+   Memakai token dari public/css/app.css. Komponen bersama tidak ditimpa.
+   ===================================================================== */ .layout-split { display: flex; flex-direction: column; gap: 16px; } .layout-split > * { min-width: 0; }
+.card__head { flex-wrap: wrap; }
+
+/* Kaki kartu hero: periode + tombol laporan */
+.hero-aksi { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.hero-aksi__periode { min-width: 0; overflow-wrap: anywhere; }
+
+/* ---------- Grafik ---------- */
+.grafik-info { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 12px; }
+.grafik-info > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.grafik-info__label { font-size: 14px; color: var(--n-500); }
+.grafik-info strong { font-size: 18px; color: var(--n-900); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.grafik { position: relative; width: 100%; min-width: 0; height: 220px; } .grafik canvas { display: block; max-width: 100%; }
+.grafik-catatan { margin-top: 8px; font-size: 14px; color: var(--n-600); overflow-wrap: anywhere; }
+
+.tabel-data { margin-top: 6px; font-size: 14px; }
+.tabel-data summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--n-600); }
+.tabel-data table { width: 100%; border-collapse: collapse; }
+.tabel-data th, .tabel-data td { padding: 6px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 500; }
+.tabel-data td { text-align: right; font-variant-numeric: tabular-nums; color: var(--n-900); }
+
+/* ---------- Efisiensi baglog (lingkaran progres) ---------- */
+.efisiensi { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.efisiensi__ring { width: 120px; height: 120px; flex-shrink: 0; } .efisiensi__jalur { fill: none; stroke: var(--n-100); stroke-width: 12; } .efisiensi__isi { fill: none; stroke: var(--green-900); stroke-width: 12; stroke-linecap: round; }
+.efisiensi__angka { font-size: 22px; font-weight: 800; fill: var(--n-900); font-family: inherit; }
+.efisiensi__teks { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 15px; color: var(--n-600); }
+.efisiensi__teks strong { font-size: 18px; color: var(--n-900); }
+
+/* ---------- Kartu tautan Registrasi Karyawan ---------- */
+.kartu-tautan {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    min-height: 64px; text-decoration: none; color: inherit;
+}
+.kartu-tautan > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.kartu-tautan strong { font-size: 16px; color: var(--n-900); }
+.kartu-tautan span span { font-size: 14px; color: var(--n-500); overflow-wrap: anywhere; }
+.kartu-tautan svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--n-500); }
+.kartu-tautan:hover strong { text-decoration: underline; }
+
+@media (min-width: 1024px) {
+    .layout-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: 24px; align-items: start; }
+}
