@@ -82,8 +82,14 @@ Route::middleware(['auth', 'role:office,owner'])
 
         // === Anggota 5: Transaksi Kas (Uang Keluar) ===
 
-        Route::view('/kas', 'sementara', [
-            'judul' => 'Uang Keluar'
-        ])->name('kas');
-
+        // /kas = layar Catat Uang Keluar (nama office.kas dipakai menu). Office hanya transaksi Keluar.
+        Route::get('/kas', [
+            \App\Http\Controllers\Office\TransaksiKasController::class, 'create'
+            ])->name('kas');
+        Route::get('/kas/riwayat', [
+            \App\Http\Controllers\Office\TransaksiKasController::class, 'index'
+            ])->name('kas.index');
+        Route::resource('kas', \App\Http\Controllers\Office\TransaksiKasController::class)
+            ->only(['store', 'edit', 'update', 'destroy'])
+            ->parameters(['kas' => 'kas']);
     });
