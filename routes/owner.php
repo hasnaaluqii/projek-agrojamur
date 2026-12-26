@@ -25,10 +25,10 @@ Route::middleware(['auth', 'role:owner'])
 
         // === Anggota 2: Pantau Farm ===
 
-        Route::view('/pantau-farm', 'sementara', [
-            'judul' => 'Pantau Farm'
-        ])->name('farm');
-
+            Route::get('/pantau-farm', [
+                \App\Http\Controllers\Owner\PantauFarmController::class, 'index'
+                ])->name('farm');
+                
         // === Anggota 4: Pantau Office,
         // Laporan PDF & Versi Cetak ===
 
