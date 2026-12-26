@@ -19,9 +19,36 @@ Route::middleware(['auth', 'role:office,owner'])
 
         // === Anggota 5: Stok Gudang (bahan, bahan masuk) ===
 
-        Route::view('/stok', 'sementara', [
-            'judul' => 'Stok Gudang'
-        ])->name('stok');
+        // Semua perubahan stok lewat StokService (transaksi + lockForUpdate).
+        Route::get('/stok', [
+            \App\Http\Controllers\Office\BahanController::class, 'index'
+            ])->name('stok');
+        Route::get('/stok/riwayat', [
+            \App\Http\Controllers\Office\BahanController::class, 'riwayat'
+            ])->name('stok.riwayat');
+        Route::post('/stok/masuk', [
+            \App\Http\Controllers\Office\BahanController::class, 'storeMasuk'
+            ])->name('stok.masuk.store');
+        Route::get('/stok/masuk/{masuk}/edit', [
+            \App\Http\Controllers\Office\BahanController::class, 'editMasuk'
+            ])->name('stok.masuk.edit');
+        Route::put('/stok/masuk/{masuk}', [
+            \App\Http\Controllers\Office\BahanController::class, 'updateMasuk'
+            ])->name('stok.masuk.update');
+        Route::delete('/stok/masuk/{masuk}', [
+            \App\Http\Controllers\Office\BahanController::class, 'destroyMasuk'
+            ])->name('stok.masuk.destroy');
+            
+        // Pengaturan batas minimum & takaran per baglog: hanya Owner
+        Route::middleware('role:owner')->group(function () {
+            Route::get('/bahan/{bahan}/edit', [
+                \App\Http\Controllers\Office\BahanController::class, 'edit'
+                ])->name('bahan.edit');
+            Route::put('/bahan/{bahan}', [
+                \App\Http\Controllers\Office\BahanController::class, 'update'
+                ])->name('bahan.update');
+        });
+
 
         // === Anggota 4: Pesanan WA (CRUD Pesanan
         // + kas masuk otomatis lewat KasService) ===
