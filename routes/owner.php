@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Owner\KaryawanController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -38,8 +39,32 @@ Route::middleware(['auth', 'role:owner'])
 
         // === Anggota 1: Kelola Karyawan ===
 
-        Route::view('/karyawan', 'sementara', [
-            'judul' => 'Kelola Karyawan'
-        ])->name('karyawan.index');
+        Route::get('/karyawan',
+         [KaryawanController::class, 'index']
+        )->name('karyawan.index');
+
+        Route::get('/karyawan/tambah', [KaryawanController::class, 'create'])
+         ->name('karyawan.create');
+
+        Route::post('/karyawan', [KaryawanController::class, 'store'])
+         ->name('karyawan.store');
+
+        Route::get('/karyawan/{karyawan}/edit', [KaryawanController::class, 'edit'])
+         ->name('karyawan.edit');
+
+        Route::put('/karyawan/{karyawan}', [KaryawanController::class, 'update'])
+        ->name('karyawan.update');
+
+        // Mengaktifkan atau menonaktifkan akun karyawan.
+        Route::patch(
+            '/karyawan/{karyawan}/status',
+            [KaryawanController::class, 'toggleStatus']
+        )->name('karyawan.status');
+
+        // Reset password karyawan.
+        Route::post(
+            '/karyawan/{karyawan}/reset-password',
+            [KaryawanController::class, 'resetPassword']
+        )->name('karyawan.reset-password');
 
     });
