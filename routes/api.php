@@ -31,12 +31,17 @@ Route::name('api.')->group(function () {
     // (diisi Anggota 1 – Dita, commit fitur API Karyawan)
 
     // === Anggota 2: Produksi – role farm, owner ===
-
-    // (diisi Anggota 2 – Nopal)
+        Route::middleware(['web', 'auth', 'role:farm,owner'])->group(function () {
+        Route::get('/produksi', [\App\Http\Controllers\Api\ProduksiApiController::class, 'index'])->name('produksi.index');
+        Route::get('/produksi/{id}', [\App\Http\Controllers\Api\ProduksiApiController::class, 'show'])->name('produksi.show');
+    });
 
     // === Anggota 3: Pengecekan Kumbung – role farm, owner ===
 
-    // (diisi Anggota 3 – Hasna)
+    Route::middleware(['web', 'auth', 'role:farm,owner'])->group(function () {
+        Route::get('/pengecekan', [\App\Http\Controllers\Api\PengecekanApiController::class, 'index'])->name('pengecekan.index');
+        Route::get('/pengecekan/{id}', [\App\Http\Controllers\Api\PengecekanApiController::class, 'show'])->name('pengecekan.show');
+    });
 
     // === Anggota 4: Pesanan – role office, owner ===
 

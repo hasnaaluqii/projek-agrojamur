@@ -38,8 +38,20 @@ Route::middleware(['auth', 'role:office,owner'])
 
         // === Anggota 2: Retur Baglog
         // (Ganti Baglog Rusak) & Retur Jamur ===
+        
 
-        // (diisi Anggota 2 – Nopal)
+        Route::get('/retur', [
+            \App\Http\Controllers\Office\ReturController::class, 'index'
+            ])->name('retur.index');
+        Route::post('/retur', [
+            \App\Http\Controllers\Office\ReturController::class, 'store'
+            ])->name('retur.store');
+        Route::patch('/retur/{retur}/selesai', [
+            \App\Http\Controllers\Office\ReturController::class, 'selesai'
+            ])->name('retur.selesai');
+        Route::delete('/retur/{retur}', [
+            \App\Http\Controllers\Office\ReturController::class, 'destroy'
+            ])->name('retur.destroy');
 
         // === Anggota 5: Transaksi Kas (Uang Keluar) ===
 
