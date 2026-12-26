@@ -1,0 +1,103 @@
+.layout-split { display: flex; flex-direction: column; gap: 16px; } .layout-split > * { min-width: 0; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; } .link-more {
+    display: inline-flex; align-items: center; gap: 2px; min-height: 44px;
+    font-size: 14px; font-weight: 600; white-space: nowrap;
+}
+.link-more svg { width: 16px; height: 16px; }
+.link-back {
+    align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+    font-size: 14px; font-weight: 600; color: var(--n-600);
+}
+.link-back:hover { color: var(--n-900); }
+.link-back svg { width: 16px; height: 16px; }
+.icon-btn--danger { color: var(--danger); }
+.icon-btn--danger:hover { background: var(--rose-50); color: var(--danger); } .history-item__actions form { display: contents; }
+.history-item__title, .history-item__meta { overflow-wrap: anywhere; } .history-item__title { white-space: normal; }
+.history-item__value { white-space: nowrap; }
+
+.form-actions { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; } .row-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.card__head { flex-wrap: wrap; }
+
+/* Filter daftar */
+.filter-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .filter-bar > * { min-width: 0; }
+.filter-bar__wide { grid-column: 1 / -1; }
+.filter-bar__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.filter-bar__actions .btn { min-height: 44px; }
+
+/* ---------- Tab "Pesanan WA | Retur Baglog" (tautan antarhalaman) ---------- */
+.tab-nav {
+    display: flex; border: 1px solid var(--n-200); border-radius: var(--radius);
+    overflow: hidden; background: var(--surface);
+}
+.tab-nav__item {
+    flex: 1; min-width: 0; min-height: 48px; padding: 8px;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    font-size: 15px; font-weight: 500; line-height: 1.25; color: var(--n-600); text-decoration: none;
+}
+.tab-nav__item + .tab-nav__item { border-left: 1px solid var(--n-200); } .tab-nav__item:hover { background: var(--n-50); color: var(--n-900); } .tab-nav__item.is-active { background: var(--n-100); color: var(--n-900); font-weight: 700; box-shadow: inset 0 -2px 0 var(--n-900); }
+
+/* ---------- Form pesanan ---------- */
+.form-pesanan { display: flex; flex-direction: column; gap: 4px; } .form-pesanan__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; margin-bottom: 4px; } .form-pesanan .btn--block { margin-top: 10px; }
+.input-rupiah { position: relative; }
+.input-rupiah__prefix {
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    font-size: 16px; font-weight: 600; color: var(--n-500); pointer-events: none;
+}
+.input-rupiah .form-control { padding-left: 42px; font-variant-numeric: tabular-nums; }
+
+.total-bayar {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px;
+    padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--n-50);
+}
+.total-bayar__label { font-size: 14px; color: var(--n-600); } .total-bayar__nilai { font-size: 22px; font-weight: 800; color: var(--n-900); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .total-bayar__rumus { flex-basis: 100%; font-size: 14px; color: var(--n-500); overflow-wrap: anywhere; }
+
+/* Ringkasan angka */
+.ringkas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+.ringkas__item { padding: 10px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.ringkas__item:nth-child(odd) { padding-right: 8px; }
+.ringkas__label { display: block; font-size: 14px; color: var(--n-500); } .ringkas__value { display: block; font-size: 18px; font-weight: 700; color: var(--n-900); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .ringkas__value--danger { color: var(--danger); }
+
+/* Detail pesanan */
+.info-list { display: flex; flex-direction: column; }
+.info-list__row {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+    padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px;
+}
+.info-list__row:last-child { border-bottom: 0; }
+.info-list__row span:first-child { color: var(--n-600); min-width: 0; flex-shrink: 0; }
+.info-list__row strong { color: var(--n-900); text-align: right; font-variant-numeric: tabular-nums; min-width: 0; overflow-wrap: anywhere; } .info-list__row--total strong { font-size: 18px; }
+.aksi-pesanan { display: flex; flex-direction: column; gap: 10px; } .aksi-pesanan form { display: block; }
+
+/* ---------- Pantau Office ---------- */
+.bahan-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .bahan-chip {
+    display: inline-flex; align-items: baseline; gap: 4px; max-width: 100%;
+    padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line);
+    font-size: 14px; color: var(--n-800); background: var(--surface); overflow-wrap: anywhere;
+}
+.bahan-chip.is-menipis { border-color: #F5B5BF; background: var(--rose-50); color: #9F1239; }
+.detail-links { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--line); }
+.detail-links a {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 48px;
+    padding: 6px 0; border-bottom: 1px solid var(--line); font-weight: 600; text-decoration: none;
+}
+.detail-links a svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+/* ---------- Laporan ---------- */
+.laporan-aksi { display: grid; grid-template-columns: 1fr; gap: 10px; } .tabel-ringkas { width: 100%; border-collapse: collapse; font-size: 15px; } .tabel-ringkas th, .tabel-ringkas td { padding: 8px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.tabel-ringkas th { font-weight: 500; color: var(--n-600); }
+.tabel-ringkas td { text-align: right; font-weight: 600; color: var(--n-900); font-variant-numeric: tabular-nums; }
+
+/* ---------- Tablet ---------- */
+@media (min-width: 768px) {
+    .filter-bar { grid-template-columns: 2fr 1fr 1fr auto; align-items: end; }
+    .filter-bar__wide { grid-column: auto; }
+    .filter-bar__actions { grid-column: auto; }
+    .ringkas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .detail-links { grid-template-columns: 1fr 1fr; column-gap: 24px; }
+    .laporan-aksi { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 1024px) {
+    .layout-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: 24px; align-items: start; }
+}

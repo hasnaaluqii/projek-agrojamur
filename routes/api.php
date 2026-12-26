@@ -45,7 +45,10 @@ Route::name('api.')->group(function () {
 
     // === Anggota 4: Pesanan – role office, owner ===
 
-    // (diisi Anggota 4 – Anne)
+        Route::middleware(['web', 'auth', 'role:office,owner'])->group(function () {
+        Route::get('/pesanan', [\App\Http\Controllers\Api\PesananApiController::class, 'index'])->name('pesanan.index');
+        Route::get('/pesanan/{id}', [\App\Http\Controllers\Api\PesananApiController::class, 'show'])->name('pesanan.show');
+    });
 
     // === Anggota 5: Transaksi Kas
     // role office (hanya Keluar), owner ===
