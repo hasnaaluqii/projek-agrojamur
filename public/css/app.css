@@ -285,6 +285,19 @@ textarea.form-control { min-height:88px; resize:vertical; }
 .swal2-html-container { font-size:16px !important; color:var(--n-600) !important; }
 .swal2-styled.swal2-confirm,.swal2-styled.swal2-cancel { border-radius:var(--radius) !important; font-weight:600 !important; box-shadow:none !important; }
 .swal2-input { border-radius:var(--radius) !important; }
+/* HP: header tetap satu baris, nama akun cukup inisial */
+@media (max-width:767.98px) {
+  .app-header { flex-wrap:nowrap; gap:10px; }
+  .app-header__text { flex:1 1 0; }
+  .app-header__title { font-size:20px; }
+  .app-header__subtitle { font-size:13px; }
+  .chip-user { padding:3px; }
+  .chip-user__name,.chip-user__role { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+}
+/* HP kecil: logo disembunyikan supaya judul muat */
+@media (max-width:379.98px) {
+  .app-header__logo { display:none; }
+}
 /* Tablet */
 @media (min-width:768px) {
   :root { --gutter:28px; }

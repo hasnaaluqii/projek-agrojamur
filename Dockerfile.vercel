@@ -31,4 +31,4 @@ RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
     && php artisan storage:link \
     && php artisan view:cache
 
-CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]
+CMD touch public/css/*.css public/css/modules/*.css public/js/*.js public/js/modules/*.js; exec frankenphp run --config /etc/caddy/Caddyfile
