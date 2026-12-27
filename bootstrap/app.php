@@ -18,6 +18,10 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
 
+        // Di Vercel, HTTPS ditangani server di depan aplikasi.
+        // Tanpa ini, link CSS dan JS dibuat dengan http:// lalu diblokir browser.
+        $middleware->trustProxies(at: '*');
+
         $middleware->alias([
             'role' => RoleMiddleware::class,
         ]);

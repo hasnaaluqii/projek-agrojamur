@@ -1,0 +1,34 @@
+# Dipakai Vercel untuk menjalankan aplikasi ini. Tidak berpengaruh saat memakai Laragon.
+FROM dunglas/frankenphp:1-php8.3
+
+# Ekstensi PHP yang dibutuhkan aplikasi (database, gambar, paket Composer)
+RUN install-php-extensions pdo_mysql gd zip opcache
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+WORKDIR /app
+COPY . .
+COPY Caddyfile /etc/caddy/Caddyfile
+
+# Pengaturan yang bukan rahasia. APP_KEY dan DB_* diisi di dashboard Vercel.
+ENV APP_NAME="Agro Jamur Pabuaran" \
+    APP_ENV=production \
+    APP_DEBUG=false \
+    APP_LOCALE=id \
+    APP_TIMEZONE=Asia/Jakarta \
+    DB_CONNECTION=mysql \
+    SESSION_DRIVER=database \
+    SESSION_SECURE_COOKIE=true \
+    CACHE_STORE=file \
+    QUEUE_CONNECTION=sync \
+    LOG_CHANNEL=stderr \
+    PORT=80
+
+RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
+    && mkdir -p bootstrap/cache storage/logs storage/app/public \
+        storage/framework/cache/data storage/framework/sessions storage/framework/views \
+    && COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --optimize-autoloader --no-interaction \
+    && php artisan storage:link \
+    && php artisan view:cache
+
+CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]
