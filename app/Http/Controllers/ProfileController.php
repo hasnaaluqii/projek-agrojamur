@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\Profil\UpdateFotoProfilRequest;
 use App\Http\Requests\Profil\UpdateProfilRequest;
+use App\Models\FotoUnggahan;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class ProfileController extends Controller
@@ -54,13 +54,11 @@ class ProfileController extends Controller
         $user = $request->user();
         $lama = $user->foto_profil;
 
-        $path = $request->file('foto_profil')->store('avatars', 'public');
+        $path = FotoUnggahan::simpan($request->file('foto_profil'), 'avatars');
 
         $user->update(['foto_profil' => $path]);
 
-        if ($lama && $lama !== $path && Storage::disk('public')->exists($lama)) {
-            Storage::disk('public')->delete($lama);
-        }
+        FotoUnggahan::hapus($lama);
 
         return redirect()->route('profil.edit')->with('success', 'Foto profil berhasil diperbarui.');
     }

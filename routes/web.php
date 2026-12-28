@@ -33,6 +33,10 @@ Route::middleware(['auth', 'role:owner,farm,office'])->group(function () {
     Route::get('/profil', [\App\Http\Controllers\ProfileController::class, 'edit'])->name('profil.edit');
     Route::put('/profil', [\App\Http\Controllers\ProfileController::class, 'update'])->name('profil.update');
     Route::post('/profil/foto', [\App\Http\Controllers\ProfileController::class, 'updateFoto'])->name('profil.foto');
+
+    // Foto nota dan foto profil yang tersimpan di database
+    Route::get('/storage/{folder}/{nama}', [\App\Http\Controllers\FotoController::class, 'show'])
+        ->whereIn('folder', ['nota', 'avatars'])->name('foto.show');
 });
 
 // === Route per modul ===

@@ -8,13 +8,13 @@ use App\Http\Requests\Office\UpdateBahanMasukRequest;
 use App\Http\Requests\Office\UpdateBahanRequest;
 use App\Models\Bahan;
 use App\Models\BahanMasuk;
+use App\Models\FotoUnggahan;
 use App\Models\TransaksiKas;
 use App\Services\StokService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 /**
@@ -32,7 +32,7 @@ use Illuminate\View\View;
  *
  * Semua perubahan stok lewat StokService (DB::transaction + lockForUpdate).
  * Kas pengeluaran Beli Bahan (id_bahan_masuk) dibuat/diubah/dihapus di transaksi yang sama.
- * Foto nota (opsional) disimpan dengan nama acak di storage/app/public/nota; file lama dihapus
+ * Foto nota (opsional) disimpan dengan nama acak di tabel foto_unggahan; foto lama dihapus
  * setelah transaksi berhasil (saat diganti, dihapus, atau catatan bahan masuk dihapus).
  */
 class BahanController extends Controller
@@ -258,19 +258,19 @@ class BahanController extends Controller
         ]);
     }
 
-    /** Simpan foto nota dengan nama acak (store() memakai hash), kembalikan path atau null. */
+    /** Simpan foto nota ke database dengan nama acak, kembalikan path atau null. */
     private function simpanNota(Request $request): ?string
     {
         return $request->hasFile('foto_nota')
-            ? $request->file('foto_nota')->store(BahanMasuk::FOLDER_NOTA, 'public')
+            ? FotoUnggahan::simpan($request->file('foto_nota'), BahanMasuk::FOLDER_NOTA)
             : null;
     }
 
-    /** Hapus file nota di disk public; hanya path di folder nota yang boleh dihapus. */
+    /** Hapus foto nota; hanya path di folder nota yang boleh dihapus. */
     private function hapusNota(?string $path): void
     {
-        if ($path && str_starts_with($path, BahanMasuk::FOLDER_NOTA.'/') && Storage::disk('public')->exists($path)) {
-            Storage::disk('public')->delete($path);
+        if ($path && str_starts_with($path, BahanMasuk::FOLDER_NOTA.'/')) {
+            FotoUnggahan::hapus($path);
         }
     }
 
