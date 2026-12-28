@@ -18,7 +18,7 @@ class BahanMasuk extends Model
         'foto_nota',
     ];
 
-     /** Folder foto nota di disk "public" (storage/app/public/nota). */
+     /** Awalan path foto nota di tabel foto_unggahan. */
     public const FOLDER_NOTA = 'nota';
 
     /** URL publik foto nota, atau null jika tidak ada. */
