@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Support\Facades\Storage;
 
 /**
  * Entitas PENGGUNA (ERD Final v4).
@@ -133,7 +132,7 @@ class User extends Authenticatable
     public function fotoUrl(): string
     {
         return $this->foto_profil
-            ? Storage::url($this->foto_profil)
+            ? asset('storage/'.$this->foto_profil)
             : avatar_default_url();
     }
 
